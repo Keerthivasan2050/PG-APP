@@ -1,0 +1,325 @@
+{
+  "info": {
+    "name": "PG App REST API",
+    "_postman_id": "pg-app-api-v1",
+    "description": "Complete REST API collection for PG App (Plant Green Inertia Private Limited).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5050/api" },
+    { "key": "userToken", "value": "" },
+    { "key": "ownerToken", "value": "" },
+    { "key": "pgId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System & Quotes",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Today's Motivational Quote",
+          "request": { "method": "GET", "url": "{{baseUrl}}/quotes/today" }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Karthik Subramanian\",\n  \"dateOfBirth\": \"2002-07-19\",\n  \"email\": \"karthik@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"address\": \"15, Velachery Main Road, Chennai\",\n  \"phone\": \"9876543210\",\n  \"gender\": \"Male\",\n  \"occupation\": \"Studying\",\n  \"educationDetails\": {\n    \"institution\": \"Anna University\",\n    \"course\": \"B.Tech IT\",\n    \"yearOfStudy\": \"4th Year\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Register PG Owner",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/owner",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerName\": \"Lakshmi Narayanan\",\n  \"pgName\": \"Green Crest PG\",\n  \"contactNumber\": \"9876500999\",\n  \"email\": \"greencrest@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"pgAddress\": \"18, Vijaya Nagar, Velachery, Chennai 600042\",\n  \"locality\": \"Velachery\",\n  \"latitude\": 12.9759,\n  \"longitude\": 80.2206,\n  \"minRent\": 8000,\n  \"maxRent\": 14000,\n  \"genderCategory\": \"Boys\",\n  \"sharingTypes\": [\"Single\", \"Double\"],\n  \"roomTypes\": [\"AC\", \"Non-AC\"],\n  \"foodAvailable\": true,\n  \"amenities\": { \"wifi\": true, \"washingMachine\": true, \"parking\": true }\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user.demo@pgfinder.local\",\n  \"password\": \"<YOUR_PASSWORD>\",\n  \"role\": \"user\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Forgot Password (Request Code)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user.demo@pgfinder.local\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify Recovery Code",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/verify-recovery-code",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user.demo@pgfinder.local\",\n  \"code\": \"123456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset Password / Legacy Setup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user.demo@pgfinder.local\",\n  \"code\": \"123456\",\n  \"newPassword\": \"NewStrongPass@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/users/profile"
+          }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/users/profile",
+            "body": { "mode": "raw", "raw": "{\n  \"address\": \"Adyar, Chennai\"\n}" }
+          }
+        },
+        {
+          "name": "Get Owner Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/owners/profile"
+          }
+        },
+        {
+          "name": "Update Owner Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/owners/profile",
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"9000010099\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PG Listings & Smart Match",
+      "item": [
+        {
+          "name": "List & Filter PGs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pgs?location=Velachery&foodAvailable=true&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Nearby PGs (5km)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pgs/nearby?lat=12.9759&lng=80.2206&radiusKm=5"
+          }
+        },
+        {
+          "name": "PG Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pgs/{{pgId}}"
+          }
+        },
+        {
+          "name": "Create PG (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/pgs",
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        },
+        {
+          "name": "Update PG (Owner)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/pgs/{{pgId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"minRent\": 8200\n}" }
+          }
+        },
+        {
+          "name": "Owner PGs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/owners/pgs"
+          }
+        },
+        {
+          "name": "Compare PGs",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/pgs/compare",
+            "body": { "mode": "raw", "raw": "{\n  \"pgIds\": []\n}" }
+          }
+        },
+        {
+          "name": "Smart PG Match Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/recommendations/match",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"budgetMin\": 7000,\n  \"budgetMax\": 13000,\n  \"preferredLocation\": \"Velachery\",\n  \"preferredRoomType\": \"AC\",\n  \"preferredFood\": true,\n  \"preferredSharing\": [\"Single\", \"Double\"],\n  \"preferredAmenities\": [\"Wi-Fi\", \"Washing Machine\", \"Parking\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favourites & Notifications & Uploads",
+      "item": [
+        {
+          "name": "Get Favourites",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/favourites"
+          }
+        },
+        {
+          "name": "Add Favourite",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/favourites/{{pgId}}"
+          }
+        },
+        {
+          "name": "Remove Favourite",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/favourites/{{pgId}}"
+          }
+        },
+        {
+          "name": "Owner PG Favourite Count (Privacy Protected)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/owners/pgs/{{pgId}}/favourite-count"
+          }
+        },
+        {
+          "name": "Register Device Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/notifications/register-device",
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"sample-fcm-device-token\",\n  \"platform\": \"android\"\n}" }
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Upload PG Images",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/uploads/images"
+          }
+        },
+        {
+          "name": "Delete Uploaded PG Image",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/uploads/images",
+            "body": { "mode": "raw", "raw": "{\n  \"publicId\": \"pg_app/listings/example-id\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}
